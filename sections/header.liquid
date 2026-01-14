@@ -290,7 +290,7 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if request.page_type == 'index' %} header--homepage{% else %} header--not-homepage{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }}{% if request.page_type != 'index' %} gradient{% endif %}{% if request.page_type == 'index' %} header--homepage{% else %} header--not-homepage{% endif %}"
 >
   {%- liquid
     assign social_links = false
