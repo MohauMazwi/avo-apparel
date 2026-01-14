@@ -37,6 +37,36 @@
     position: relative;
   }
 
+  /* Non-homepage pages: black text for visibility */
+  .header-wrapper.header--not-homepage,
+  .header-wrapper.header--not-homepage .header {
+    color: #000;
+  }
+
+  .header-wrapper.header--not-homepage a,
+  .header-wrapper.header--not-homepage button,
+  .header-wrapper.header--not-homepage summary,
+  .header-wrapper.header--not-homepage .list-menu__item--link {
+    color: #000;
+  }
+
+  .header-wrapper.header--not-homepage .header__icon {
+    color: #000;
+    fill: #000;
+    stroke: #000;
+  }
+
+  .header-wrapper.header--not-homepage svg {
+    color: #000;
+    fill: #000;
+    stroke: #000;
+  }
+
+  /* Sticky header on non-homepage pages */
+  sticky-header.header-wrapper.header--not-homepage {
+    color: #000;
+  }
+
   /* Menu sits to the left */
   .header__inline-menu {
     display: flex;
