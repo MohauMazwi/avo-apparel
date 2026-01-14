@@ -3,13 +3,20 @@
 <section class="kith-hero" data-section-id="{{ section.id }}">
   <div class="kith-hero-wrapper">
     <!-- Background Image/Video -->
+    {% if section.settings.hero_image_mobile %}
+      <img
+        src="{{ section.settings.hero_image_mobile | image_url: width: 768 }}"
+        alt="Hero Mobile"
+        class="kith-hero-bg kith-hero-bg-mobile"
+      >
+    {% endif %}
     {% if section.settings.hero_image %}
       {% capture image_sizes %}(max-width: 768px) 100vw, 100vw{% endcapture %}
       {% capture image_srcset %}{{ section.settings.hero_image | image_url: width: 768 }} 768w, {{ section.settings.hero_image | image_url: width: 1024 }} 1024w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w{% endcapture %}
-      <img 
-        src="{{ section.settings.hero_image | image_url: width: 2000 }}" 
-        alt="Hero" 
-        class="kith-hero-bg"
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
+        alt="Hero"
+        class="kith-hero-bg kith-hero-bg-desktop"
         sizes="{{ image_sizes }}"
         srcset="{{ image_srcset }}"
       >
@@ -20,8 +27,8 @@
     <!-- Centered Image -->
     <div class="kith-hero-image-container">
       {% if section.settings.featured_image %}
-        <img 
-          src="{{ section.settings.featured_image | image_url: width: 800 }}" 
+        <img
+          src="{{ section.settings.featured_image | image_url: width: 800 }}"
           alt="{{ section.settings.featured_image.alt }}"
           class="kith-featured-image"
         >
@@ -96,6 +103,24 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
+  }
+
+  .kith-hero-bg-desktop {
+    display: block;
+  }
+
+  .kith-hero-bg-mobile {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .kith-hero-bg-desktop {
+      display: none;
+    }
+
+    .kith-hero-bg-mobile {
+      display: block;
+    }
   }
 
   .placeholder-bg {
@@ -357,6 +382,11 @@
       "type": "image_picker",
       "id": "hero_image",
       "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Background Image - Mobile"
     },
     {
       "type": "image_picker",
