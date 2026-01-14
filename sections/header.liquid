@@ -27,6 +27,16 @@
     background: transparent;
   }
 
+  /* Homepage: keep transparent background */
+  .header-wrapper.header--homepage {
+    background: transparent !important;
+  }
+
+  /* Non-homepage pages: allow color scheme background */
+  .header-wrapper.header--not-homepage {
+    background-color: rgb(var(--color-background));
+  }
+
   .header {
     background: transparent;
     display: grid;
