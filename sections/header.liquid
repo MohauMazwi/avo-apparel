@@ -27,9 +27,12 @@
     background: transparent;
   }
 
-  /* Homepage: keep transparent background */
+  /* Homepage: keep completely transparent, override all background styles */
   .header-wrapper.header--homepage {
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    --gradient-background: transparent !important;
   }
 
   /* Non-homepage pages: allow color scheme background */
