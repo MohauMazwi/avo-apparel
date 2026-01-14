@@ -4,12 +4,14 @@
   <div class="kith-hero-wrapper">
     <!-- Background Image/Video -->
     {% if section.settings.hero_image %}
+      {% capture image_sizes %}(max-width: 768px) 100vw, 100vw{% endcapture %}
+      {% capture image_srcset %}{{ section.settings.hero_image | image_url: width: 768 }} 768w, {{ section.settings.hero_image | image_url: width: 1024 }} 1024w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w{% endcapture %}
       <img 
         src="{{ section.settings.hero_image | image_url: width: 2000 }}" 
         alt="Hero" 
         class="kith-hero-bg"
-        sizes="(max-width: 768px) 100vw, 100vw"
-        srcset="{{ section.settings.hero_image | image_url: width: 768 }} 768w, {{ section.settings.hero_image | image_url: width: 1024 }} 1024w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w"
+        sizes="{{ image_sizes }}"
+        srcset="{{ image_srcset }}"
       >
     {% else %}
       <div class="kith-hero-bg placeholder-bg"></div>
