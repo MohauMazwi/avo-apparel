@@ -8,6 +8,8 @@
         src="{{ section.settings.hero_image | image_url: width: 2000 }}" 
         alt="Hero" 
         class="kith-hero-bg"
+        sizes="(max-width: 768px) 100vw, 100vw"
+        srcset="{{ section.settings.hero_image | image_url: width: 768 }} 768w, {{ section.settings.hero_image | image_url: width: 1024 }} 1024w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w"
       >
     {% else %}
       <div class="kith-hero-bg placeholder-bg"></div>
@@ -100,7 +102,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #5a4a3a 0%, #3a2a1a 100%);
+    background: transparent;
     z-index: 1;
   }
 
