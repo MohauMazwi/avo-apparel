@@ -1,8 +1,21 @@
 {% comment %}
-  Renders cart drawer
+  Renders cart dra  .quantity-popover-container,
+  .quantity-popover-wrapper,
+  .cart-item__quantity-wrapper,
+  .cart-item__quantity--info,
+  .quantity__button,
+  .quantity__input,
+  .cart-drawer .quantity {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
 
-  Usage:
-  {% render 'cart-drawer' %}
+  /* Override any theme styles for quantity inputs */
+  .cart-drawer quantity-input.quantity input[type="number"],
+  .cart-drawer .quantity__input {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 1) !important;
+  }% render 'cart-drawer' %}
 {% endcomment %}
 
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
@@ -14,14 +27,110 @@
 <style>
   .drawer {
     visibility: hidden;
+    transition: visibility 0s, transform 0.3s ease;
+  }
+
+  .drawer.active {
+    visibility: visible;
+  }
+
+  .cart-drawer {
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .drawer.active .cart-drawer {
+    transform: translateX(0);
+  }
+
+  /* Override color scheme background */
+  .cart-drawer .color-scheme-1,
+  .cart-drawer .drawer__inner,
+  .cart-drawer .color-background-1,
+  .drawer__inner.color-scheme-1,
+  .drawer__inner.color-background-1 {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Add slight glass effect */
+  .cart-drawer.glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
+  }
+
+  .quantity-popover-container,
+  .quantity-popover-wrapper,
+  .cart-item__quantity-wrapper,
+  .cart-item__quantity--info,
+  .quantity__button,
+  .quantity__input,
+  .cart-drawer .quantity,
+  .cart-drawer quantity-input,
+  .cart-drawer .quantity-selector,
+  .cart-drawer .quantity-selector input,
+  .cart-drawer .quantity__wrapper,
+  .cart-drawer .quantity-popover__container {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Override any theme styles for quantity inputs */
+  .cart-drawer quantity-input.quantity input[type='number'],
+  .cart-drawer .quantity__input,
+  .cart-drawer input[type='number'] {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 1) !important;
+    color: rgba(255, 255, 255, 1) !important;
+  }
+
+  .cart-drawer .quantity__wrapper {
+    border: none !important;
+  }
+
+  .cart-drawer .quantity__button {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 1) !important;
+  }
+
+  /* Ensure quantity popover info is also transparent */
+  .cart-drawer .quantity-popover__info {
+    background: transparent !important;
+  }
+
+  .cart__note .field__input {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 1) !important;
+    color: inherit;
+  }
+
+  .cart__note .field__input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Make separating lines white */
+  .cart-items tr {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .drawer__footer {
+    border-top-color: rgba(255, 255, 255, 0.2);
   }
 </style>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
-  <div id="CartDrawer" class="cart-drawer">
+  <div id="CartDrawer" class="cart-drawer glass">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
     <div
-      class="drawer__inner gradient color-{{ settings.cart_color_scheme }}"
+      class="drawer__inner"
       role="dialog"
       aria-modal="true"
       aria-label="{{ 'sections.cart.title' | t }}"
@@ -279,7 +388,7 @@
                           headers="CartDrawer-ColumnQuantity"
                         >
                           <quantity-popover>
-                            <div class="cart-item__quantity-wrapper quantity-popover-wrapper">
+                            <div class="cart-item__quantity-wrapper quantity-popover-wrapper ">
                               <div class="quantity-popover-container{% if has_qty_rules or has_vol_pricing %} quantity-popover-container--hover{% endif %}">
                                 <quantity-input class="quantity cart-quantity">
                                   <button class="quantity__button" name="minus" type="button">

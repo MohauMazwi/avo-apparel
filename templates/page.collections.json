@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-kith-style",
+      "settings": {
+        "title": "Collections",
+        "subtitle": "Explore our curated collections of premium apparel and accessories",
+        "button_label": "SHOP NOW",
+        "button_link": "",
+        "pagination_count": 5
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

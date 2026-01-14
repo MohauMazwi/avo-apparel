@@ -1,0 +1,34 @@
+{% comment %}
+  Product Meta Information Display
+  Shows product metadata like style ID, color, material in a clean format
+{% endcomment %}
+
+<div class="product__metadata">
+  {% if product.sku %}
+    <div class="product__sku">
+      <span>Style ID:</span>
+      <span>{{ product.sku }}</span>
+    </div>
+  {% endif %}
+
+  {% if product.metafields.product_details.color.value %}
+    <div class="product__color">
+      <span>Color:</span>
+      <span>{{ product.metafields.product_details.color.value }}</span>
+    </div>
+  {% endif %}
+
+  {% if product.metafields.product_details.material.value %}
+    <div class="product__material">
+      <span>Material:</span>
+      <span>{{ product.metafields.product_details.material.value }}</span>
+    </div>
+  {% endif %}
+
+  {% if product.metafields.product_details.fit.value %}
+    <div class="product__fit">
+      <span>Fit:</span>
+      <span>{{ product.metafields.product_details.fit.value }}</span>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,403 @@
+{{ 'kith-hero-carousel.js' | asset_url | script_tag }}
+
+<section class="kith-hero" data-section-id="{{ section.id }}">
+  <div class="kith-hero-wrapper">
+    <!-- Background Image/Video -->
+    {% if section.settings.hero_image %}
+      <img 
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}" 
+        alt="Hero" 
+        class="kith-hero-bg"
+      >
+    {% else %}
+      <div class="kith-hero-bg placeholder-bg"></div>
+    {% endif %}
+
+    <!-- Centered Image -->
+    <div class="kith-hero-image-container">
+      {% if section.settings.featured_image %}
+        <img 
+          src="{{ section.settings.featured_image | image_url: width: 800 }}" 
+          alt="{{ section.settings.featured_image.alt }}"
+          class="kith-featured-image"
+        >
+      {% endif %}
+    </div>
+
+    <!-- Left Arrow Navigation -->
+    <button class="kith-nav-arrow kith-nav-arrow-left" aria-label="Previous">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Right Arrow Navigation -->
+    <button class="kith-nav-arrow kith-nav-arrow-right" aria-label="Next">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Bottom Content Overlay -->
+    <div class="kith-hero-content">
+      <!-- Left Content -->
+      <div class="kith-content-left">
+        <h2 class="kith-title">{{ section.settings.title }}</h2>
+        <p class="kith-subtitle">{{ section.settings.subtitle }}</p>
+      </div>
+
+      <!-- Center Pagination -->
+      <div class="kith-pagination">
+        {% for i in (1..section.settings.pagination_count) %}
+          <button class="kith-pagination-dot{% if i == 1 %} active{% endif %}" aria-label="Slide {{ i }}"></button>
+        {% endfor %}
+      </div>
+
+      <!-- Right Button -->
+      <div class="kith-content-right">
+        {% if section.settings.button_label %}
+          <a href="{{ section.settings.button_link }}" class="kith-shop-button">
+            {{ section.settings.button_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kith-hero {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #5a4a3a;
+  }
+
+  .kith-hero-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Background Image */
+  .kith-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .placeholder-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #5a4a3a 0%, #3a2a1a 100%);
+    z-index: 1;
+  }
+
+  /* Featured Image Container */
+  .kith-hero-image-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90%;
+    max-height: 70%;
+  }
+
+  .kith-featured-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Navigation Arrows */
+  .kith-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .kith-nav-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .kith-nav-arrow-left {
+    left: 2rem;
+  }
+
+  .kith-nav-arrow-right {
+    right: 2rem;
+  }
+
+  /* Bottom Content */
+  .kith-hero-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 5;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+  }
+
+  /* Left Content */
+  .kith-content-left {
+    flex: 0 1 auto;
+    max-width: 50%;
+  }
+
+  .kith-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.5px;
+  }
+
+  .kith-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.4;
+  }
+
+  /* Center Pagination */
+  .kith-pagination {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .kith-pagination-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+
+  .kith-pagination-dot.active {
+    background: rgba(255, 255, 255, 0.9);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  .kith-pagination-dot:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Right Button */
+  .kith-content-right {
+    flex: 0 1 auto;
+  }
+
+  .kith-shop-button {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    text-transform: uppercase;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .kith-shop-button:hover {
+    background: rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    .kith-hero-content {
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem 1.5rem;
+    }
+
+    .kith-content-left {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .kith-title {
+      font-size: 1.5rem;
+    }
+
+    .kith-subtitle {
+      font-size: 0.85rem;
+    }
+
+    .kith-pagination {
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .kith-content-right {
+      width: 100%;
+      text-align: center;
+    }
+
+    .kith-shop-button {
+      width: 100%;
+    }
+
+    .kith-nav-arrow {
+      width: 40px;
+      height: 40px;
+    }
+
+    .kith-nav-arrow-left {
+      left: 1rem;
+    }
+
+    .kith-nav-arrow-right {
+      right: 1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .kith-hero {
+      height: auto;
+      min-height: 60vh;
+    }
+
+    .kith-hero-image-container {
+      max-height: 50%;
+    }
+
+    .kith-title {
+      font-size: 1.25rem;
+    }
+
+    .kith-subtitle {
+      font-size: 0.8rem;
+    }
+
+    .kith-nav-arrow {
+      display: none;
+    }
+
+    .kith-pagination-dot {
+      width: 6px;
+      height: 6px;
+    }
+
+    .kith-pagination-dot.active {
+      width: 16px;
+    }
+
+    .kith-hero-content {
+      padding: 1.5rem 1rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero - KITH Style",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Center Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Monday Program™ | Ronnie Fieg for Diemme"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Ronnie Fieg and Diemme reprise their partnership with the Conmaro and Roccia Vet Gomma, designed in four signature colorways with co-branded details."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "range",
+      "id": "pagination_count",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "unit": "num",
+      "label": "Number of Pagination Dots",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero - KITH Style",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

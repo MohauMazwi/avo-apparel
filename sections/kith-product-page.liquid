@@ -1,0 +1,386 @@
+{% comment %}
+  Kith Product Page Section
+  Enhanced product page with Kith.com styling and elements
+{% endcomment %}
+
+<kith-product-page
+  id="KithProduct-{{ section.id }}"
+  class="kith-product-page section-{{ section.id }}-padding"
+  data-section="{{ section.id }}"
+>
+  {{ 'kith-product-page.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'kith-product-tabs.js' | asset_url }}" defer="defer"></script>
+
+  <div class="page-width">
+    {% comment %} Breadcrumb Navigation {% endcomment %}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      {% if collection %}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span aria-hidden="true">/</span>
+      {% endif %}
+      <span>{{ product.title | escape }}</span>
+    </nav>
+
+    <div class="kith-product-container">
+      {% comment %} Product Gallery (Left/Center) {% endcomment %}
+      <div class="kith-product-gallery">
+        {% render 'product-media-gallery', variant_images: variant_images %}
+      </div>
+
+      {% comment %} Product Info (Right) {% endcomment %}
+      <div class="kith-product-info">
+        {% comment %} Category Badge {% endcomment %}
+        {% if product.type %}
+          <div class="product__category">{{ product.type }}</div>
+        {% endif %}
+
+        {% comment %} Title and Subtitle {% endcomment %}
+        <div class="product__title-section">
+          <h1>{{ product.title | escape }}</h1>
+          {% if product.metafields.descriptors.subtitle.value %}
+            <p class="product__subtitle">{{ product.metafields.descriptors.subtitle.value }}</p>
+          {% endif %}
+        </div>
+
+        {% comment %} Price and Status {% endcomment %}
+        <div class="product__pricing-section">
+          {% if product.compare_at_price %}
+            <div class="product__discount-badge">SALE</div>
+          {% endif %}
+
+          <div class="product__price">
+            {% if product.compare_at_price > product.price %}
+              <span class="product__price-original">{{ product.compare_at_price | money }}</span>
+              <span class="product__price-sale">{{ product.price | money }}</span>
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </div>
+
+          {% if product.selected_or_first_available_variant.inventory_quantity > 0 %}
+            <div class="product__status product__status--in-stock">In Stock</div>
+          {% elsif product.selected_or_first_available_variant.inventory_policy == 'continue' %}
+            <div class="product__status product__status--preorder">Available Soon</div>
+          {% else %}
+            <div class="product__status">Out of Stock</div>
+          {% endif %}
+        </div>
+
+        {% comment %} Variant Selection (Color, Size) {% endcomment %}
+        {% unless product.has_only_default_variant %}
+          <form id="ProductForm-{{ section.id }}" method="post" action="{{ routes.cart_add_url }}" class="product-form">
+            {% for option in product.options_with_values %}
+              <div class="product__variant-section">
+                <label class="product__variant-label">{{ option.name }}</label>
+                <div class="product__variant-options">
+                  {% for value in option.values %}
+                    {% assign variant_option_index = forloop.index0 %}
+                    <button
+                      type="button"
+                      class="product__variant-option"
+                      data-option="{{ option.name }}"
+                      data-value="{{ value }}"
+                    >
+                      {{ value }}
+                    </button>
+                  {% endfor %}
+                </div>
+
+                {% if option.name == 'Size' %}
+                  <div class="product__size-guide">
+                    <a href="#" class="product__size-guide-link" onclick="return false;">View Size Guide</a>
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            {% comment %} Quantity Section {% endcomment %}
+            <div class="product__quantity-section">
+              <label class="product__quantity-label">Quantity</label>
+              <input
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                class="product__quantity-input"
+              >
+            </div>
+
+            {% comment %} Action Buttons {% endcomment %}
+            <div class="product__actions">
+              <button
+                type="submit"
+                name="add"
+                class="product__add-to-cart"
+                {% if product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+                {% if product.selected_or_first_available_variant.available %}
+                  Add to Bag
+                {% else %}
+                  Sold Out
+                {% endif %}
+              </button>
+              <button type="button" class="product__wishlist">♡ Add to Wishlist</button>
+            </div>
+
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          </form>
+        {% endunless %}
+
+        {% comment %} Stock Warning (if limited) {% endcomment %}
+        {% if product.selected_or_first_available_variant.inventory_quantity > 0
+          and product.selected_or_first_available_variant.inventory_quantity <= 5
+        %}
+          <div class="product__stock-warning">
+            Only {{ product.selected_or_first_available_variant.inventory_quantity }} left in stock
+          </div>
+        {% endif %}
+
+        {% comment %} Shipping Info {% endcomment %}
+        <div class="product__shipping-info">
+          <h4>Final Sale - No Returns or Exchanges</h4>
+          <p>
+            All final sale items are non-returnable and non-exchangeable. Please see our returns policy for more
+            details.
+          </p>
+        </div>
+
+        {% comment %} Product Details Tabs {% endcomment %}
+        <div class="product__details-tabs">
+          <ul class="product__tab-header" role="tablist">
+            <li role="presentation">
+              <button
+                role="tab"
+                aria-selected="true"
+                class="product__tab-button active"
+                data-tab="description"
+              >
+                Description
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                role="tab"
+                aria-selected="false"
+                class="product__tab-button"
+                data-tab="size-fit"
+              >
+                Size & Fit
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                role="tab"
+                aria-selected="false"
+                class="product__tab-button"
+                data-tab="shipping"
+              >
+                Shipping & Returns
+              </button>
+            </li>
+          </ul>
+
+          {% comment %} Description Tab {% endcomment %}
+          <div class="product__tab-content active" data-tab-panel="description">
+            {% if product.description %}
+              <div class="rte">{{ product.description }}</div>
+            {% endif %}
+
+            {% comment %} Product Specifications {% endcomment %}
+            <div class="product__details-list">
+              <div class="product__detail-item">
+                <span class="product__detail-label">Style ID</span>
+                <span class="product__detail-value">{{ product.sku | default: 'N/A' }}</span>
+              </div>
+              {% if product.metafields.product_details.color.value %}
+                <div class="product__detail-item">
+                  <span class="product__detail-label">Color</span>
+                  <span class="product__detail-value">{{ product.metafields.product_details.color.value }}</span>
+                </div>
+              {% endif %}
+              {% if product.metafields.product_details.material.value %}
+                <div class="product__detail-item">
+                  <span class="product__detail-label">Material</span>
+                  <span class="product__detail-value">{{ product.metafields.product_details.material.value }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            {% comment %} Editor's Note Section {% endcomment %}
+            {% if product.metafields.product_details.editor_note.value %}
+              <div class="product__editor-note">
+                <div class="product__editor-note-title">Editor's Note:</div>
+                <div class="product__editor-note-content">
+                  {{ product.metafields.product_details.editor_note.value }}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% comment %} Size & Fit Tab {% endcomment %}
+          <div class="product__tab-content" data-tab-panel="size-fit">
+            <h3>Size & Fit Information</h3>
+            <p>This item runs true to size. Please refer to our size guide below for more detailed measurements.</p>
+
+            {% comment %} Size Chart {% endcomment %}
+            <div class="size-chart">
+              <h4>Size Chart</h4>
+              {% if product.metafields.product_details.size_chart.value %}
+                {{ product.metafields.product_details.size_chart.value }}
+              {% else %}
+                <p>Size guide information coming soon</p>
+              {% endif %}
+            </div>
+
+            <h4 style="margin-top: 1.5rem;">Fit Details</h4>
+            <p>
+              {{
+                product.metafields.product_details.fit_description.value
+                | default: 'Oversized fit with relaxed shoulders and dropped sleeve positioning.'
+              }}
+            </p>
+          </div>
+
+          {% comment %} Shipping & Returns Tab {% endcomment %}
+          <div class="product__tab-content" data-tab-panel="shipping">
+            <h3>Shipping & Returns</h3>
+
+            <h4>Shipping</h4>
+            <p>
+              Orders typically ship within 1-2 business days. Shipping options and rates will be displayed at checkout
+              based on your location.
+            </p>
+
+            <h4>Returns Policy</h4>
+            <p>
+              <strong>FINAL SALE:</strong> This item is marked as final sale and cannot be returned or exchanged. Please
+              review all product details carefully before purchasing.
+            </p>
+
+            <h4>Care Instructions</h4>
+            <p>
+              {{
+                product.metafields.product_details.care_instructions.value
+                | default: 'Machine wash cold with like colors. Wash inside out. Gentle cycle. Do not bleach. Lay flat to dry. Warm iron if needed.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        {% comment %} Share Section {% endcomment %}
+        <div class="product__share-section">
+          <span class="product__share-label">Share:</span>
+          <div class="product__share-buttons">
+            <button class="product__share-button" title="Share on Facebook">f</button>
+            <button class="product__share-button" title="Share on Twitter">𝕏</button>
+            <button class="product__share-button" title="Share on Pinterest">P</button>
+            <button class="product__share-button" title="Copy Link">🔗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Related Products Section {% endcomment %}
+    {% if section.settings.show_related_products %}
+      <div class="product__related-section">
+        <h2 class="product__related-title">You May Also Like</h2>
+
+        <div class="product__related-grid">
+          {% for product in collection.products limit: 4 %}
+            {% if product.handle != page_product.handle %}
+              <div class="product-card">
+                {% if product.featured_image %}
+                  <div class="product-card__image">
+                    <img
+                      src="{{ product.featured_image | image_url: width: 300 }}"
+                      alt="{{ product.title }}"
+                      loading="lazy"
+                    >
+                  </div>
+                {% endif %}
+
+                <div class="product-card__info">
+                  <h3>{{ product.title | escape }}</h3>
+                  <p class="product-card__price">{{ product.price | money }}</p>
+                  <a href="{{ product.url }}" class="product-card__link">View Product</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {%- style -%}
+    .kith-product-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media screen and (min-width: 750px) {
+      .kith-product-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media screen and (min-width: 990px) {
+      .kith-product-container {
+        grid-template-columns: 100px 1fr 1fr;
+        gap: 3rem 2rem;
+      }
+
+      .kith-product-gallery {
+        grid-column: 1 / 4;
+        display: grid;
+        grid-template-columns: 100px 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .kith-product-info {
+        grid-column: 3;
+      }
+    }
+  {%- endstyle -%}
+</kith-product-page>
+
+{% schema %}
+{
+  "name": "Kith Product Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Show Related Products",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

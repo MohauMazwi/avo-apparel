@@ -1,0 +1,11 @@
+# This is your Shopify app configuration file.
+# Docs: https://shopify.dev/docs/apps/build/config
+
+scopes = "write_themes,read_themes"
+
+[build]
+  command = "npm run build"
+  cwd = "."
+
+[webhooks]
+  api_version = "2024-01"
