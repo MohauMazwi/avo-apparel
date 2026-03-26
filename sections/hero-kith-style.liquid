@@ -1,4 +1,4 @@
-{{ 'kith-hero-carousel.js' | asset_url | script_tag }}
+<script src="{{ 'kith-hero-carousel.js' | asset_url }}" defer></script>
 
 <section class="kith-hero" data-section-id="{{ section.id }}">
   <div class="kith-hero-wrapper">
@@ -8,6 +8,8 @@
         src="{{ section.settings.hero_image_mobile | image_url: width: 768 }}"
         alt="Hero Mobile"
         class="kith-hero-bg kith-hero-bg-mobile"
+        width="768"
+        height="1024"
       >
     {% endif %}
     {% if section.settings.hero_image %}
@@ -19,6 +21,8 @@
         class="kith-hero-bg kith-hero-bg-desktop"
         sizes="{{ image_sizes }}"
         srcset="{{ image_srcset }}"
+        width="2000"
+        height="1333"
       >
     {% else %}
       <div class="kith-hero-bg placeholder-bg"></div>
@@ -31,6 +35,8 @@
           src="{{ section.settings.featured_image | image_url: width: 800 }}"
           alt="{{ section.settings.featured_image.alt }}"
           class="kith-featured-image"
+          width="800"
+          height="800"
         >
       {% endif %}
     </div>
@@ -103,23 +109,25 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
+    display: none;
   }
 
   .kith-hero-bg-desktop {
-    display: block;
+    display: block !important;
   }
 
   .kith-hero-bg-mobile {
-    display: none;
+    display: none !important;
   }
 
   @media (max-width: 768px) {
     .kith-hero-bg-desktop {
-      display: none;
+      display: none !important;
     }
 
     .kith-hero-bg-mobile {
-      display: block;
+      display: block !important;
+      z-index: 2;
     }
   }
 

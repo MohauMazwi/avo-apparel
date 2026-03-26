@@ -13,6 +13,7 @@
       "type": "hero-kith-style",
       "settings": {
         "hero_image": "shopify://shop_images/IMG_8790.jpg",
+        "hero_image_mobile": "shopify://shop_images/IMG_8739.jpg",
         "title": "AVO APPAREL™ | NeverOver",
         "subtitle": "AVO is a prestigious locally born apparel brand. It is admired for its versatility. it all started as an expression and soon expanded into an idea.",
         "button_label": "SHOP NOW",
@@ -53,31 +54,30 @@
     },
     "featured_collection": {
       "type": "featured-collection",
-      "disabled": true,
       "settings": {
         "collection": "all",
-        "products_to_show": 8,
-        "title": "Featured products",
+        "products_to_show": 5,
+        "title": "",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": false,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "full_width": true,
+        "show_view_all": true,
+        "view_all_style": "outline",
         "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
+        "show_vendor": true,
+        "show_rating": true,
         "quick_add": "none",
         "columns_mobile": "2",
-        "swipe_on_mobile": false,
+        "swipe_on_mobile": true,
         "padding_top": 28,
-        "padding_bottom": 36
+        "padding_bottom": 8
       }
     },
     "collage": {
@@ -188,6 +188,99 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "17688180857808f24b": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "rich_text_PFNcmz": {
+      "type": "rich-text",
+      "blocks": {
+        "button_cndzLM": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP ALL",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "button_cndzLM"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "hero_kith_style_FHtjQm": {
+      "type": "hero-kith-style",
+      "name": "Hero - KITH Style",
+      "settings": {
+        "hero_image": "shopify://shop_images/IMG_8739.jpg",
+        "hero_image_mobile": "shopify://shop_images/IMG_8790.jpg",
+        "title": "AVO APPAREL™ | NeverOver",
+        "subtitle": "Check out the full lookbook",
+        "button_label": "LOOKBOOK",
+        "button_link": "",
+        "pagination_count": 10
+      }
+    },
+    "image_with_text_6bpFVh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_zwDNTd": {
+          "type": "heading",
+          "settings": {
+            "heading": "Subscribe to Our Newsletter",
+            "heading_size": "h1"
+          }
+        },
+        "text_TQTFHj": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get exclusive updates, special offers, and insider news delivered straight to your inbox. Join our community today!</p>",
+            "text_style": "body"
+          }
+        },
+        "button_f6MD7G": {
+          "type": "button",
+          "settings": {
+            "button_label": "Subscribe",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_zwDNTd",
+        "text_TQTFHj",
+        "button_f6MD7G"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/IMG_8917.jpg",
+        "height": "large",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "ambient",
+        "content_layout": "overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -196,6 +289,10 @@
     "featured_collection",
     "collage",
     "video",
-    "multicolumn"
+    "multicolumn",
+    "17688180857808f24b",
+    "rich_text_PFNcmz",
+    "hero_kith_style_FHtjQm",
+    "image_with_text_6bpFVh"
   ]
 }
