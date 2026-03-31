@@ -541,3 +541,344 @@
 .product__editor-note-content p:last-child {
   margin-bottom: 0;
 }
+
+/* === EXACT SCREENSHOT MATCH OVERRIDES === */
+.kith-product-info h1 {
+  font-family: var(--font-heading-family);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.kith-product-info, 
+.kith-product-info p, 
+.kith-product-info span, 
+.kith-product-info div,
+.kith-product-info button {
+  font-family: var(--font-body-family);
+}
+
+.product__category {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #666;
+  margin-bottom: -0.5rem;
+}
+
+.product__price {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #333;
+}
+
+.product__variant-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: #000;
+}
+
+.product__variant-option {
+  border-radius: 0;
+  padding: 0.8rem 0;
+  min-width: 65px;
+  text-align: center;
+  font-size: 0.75rem;
+  border: 1px solid #E0E0E0;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.product__variant-option.active {
+  background: #757575;
+  color: #FFF;
+  border-color: #757575;
+}
+
+.product__add-to-cart {
+  background: #3B3B3B;
+  color: #FFF;
+  border-radius: 0;
+  font-size: 0.8rem;
+}
+
+.product__add-to-cart:hover {
+  background: #222;
+}
+
+.product__tab-button {
+  font-size: 0.7rem;
+  color: #666;
+  border-bottom: 1px solid transparent;
+}
+
+.product__tab-button.active {
+  color: #000;
+  border-bottom: 1px solid #000;
+}
+
+.product__editor-note {
+  background: transparent;
+  padding: 0;
+  border-left: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.product__editor-note-title {
+  color: #000;
+}
+
+.product__editor-note-content {
+  font-size: 0.75rem;
+  color: #444;
+}
+
+/* === 50/50 SPLIT LAYOUT — gallery left, info right === */
+.kith-product-container {
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 990px) {
+  .kith-product-container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .kith-product-gallery {
+    grid-column: 1;
+    background-color: #F2F2F2;
+    padding: 3rem;
+    min-height: 100vh;
+  }
+
+  .kith-product-info {
+    grid-column: 2;
+    padding: 3rem 4rem;
+    background-color: #FFF;
+    position: sticky;
+    top: 8rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+}
+
+
+/* Custom Gallery Architecture */
+.kith-gallery-wrapper {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+}
+
+.kith-gallery-thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 60px;
+  position: sticky;
+  top: 100px;
+  height: max-content;
+}
+
+.kith-gallery-thumbnail img {
+  width: 100%;
+  height: auto;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  border-radius: 4px;
+}
+
+.kith-gallery-thumbnail:hover img {
+  opacity: 1;
+}
+
+.kith-gallery-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.kith-gallery-image img {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Complete The Look Section */
+.kith-complete-the-look {
+  margin-top: 3rem;
+  border-top: 1px solid #E0E0E0;
+  padding-top: 2rem;
+}
+
+.ctl-heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #000;
+}
+
+.kith-ctl-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ctl-image {
+  width: 100px;
+  background-color: #F8F8F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctl-image svg {
+  width: 100%;
+  height: auto;
+  opacity: 0.5;
+}
+
+.kith-ctl-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.kith-ctl-info h4 {
+  font-family: var(--font-body-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #000;
+}
+
+.ctl-color, .ctl-price {
+  font-family: var(--font-body-family);
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0 0 0.25rem 0;
+}
+
+.ctl-price {
+  margin-bottom: 1rem;
+}
+
+.ctl-actions {
+  display: flex;
+  gap: 0.5rem; /* Gap between dropdown and button */
+  margin-top: auto;
+}
+
+.ctl-select-wrapper select {
+  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  border: 1px solid #E0E0E0;
+  font-size: 0.75rem;
+  font-family: var(--font-body-family);
+  background: transparent;
+  width: 80px;
+  border-radius: 0;
+}
+
+.ctl-add {
+  background: #3B3B3B;
+  color: #FFF;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font-body-family);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex: 1; /* stretches CTA to fill area next to size box */
+}
+
+.ctl-add:hover {
+  background: #222;
+}
+
+/* Fullwidth layout rules */
+.kith-page-fullwidth {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb {
+  padding-left: 3rem;
+  padding-top: 1rem;
+}
+
+/* Fused Related Products (Native Dawn Overrides) */
+.related-products {
+  margin-top: 4rem;
+  padding: 3rem;
+  border-top: 1px solid #E0E0E0;
+}
+
+.related-products__heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 2rem;
+  color: #000;
+}
+
+.related-products .card__heading {
+  font-family: var(--font-body-family);
+  font-size: 0.8rem;
+  text-transform: none;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.related-products .price {
+  font-family: var(--font-body-family);
+  font-size: 0.75rem;
+  color: #666 !important;
+}
+
+.related-products .badge {
+  display: none !important;
+}
+
+/* ── CAROUSEL DOT INDICATORS (mobile only) ─────────── */
+.kith-carousel-dots {
+  display: none; /* hidden on desktop */
+}
+
+@media screen and (max-width: 749px) {
+  .kith-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0 12px;
+    background: #F2F2F2;
+  }
+
+  .kith-carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.22);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s ease, width 0.25s ease, border-radius 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .kith-carousel-dot.active {
+    width: 22px;
+    border-radius: 4px;
+    background: #111;
+  }
+}

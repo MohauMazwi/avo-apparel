@@ -11,10 +11,10 @@
   {{ 'kith-product-page.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'kith-product-tabs.js' | asset_url }}" defer="defer"></script>
 
-  <div class="page-width">
+  <div class="kith-page-fullwidth">
     {% comment %} Breadcrumb Navigation {% endcomment %}
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+      <a href="{{ routes.root_url }}">Home</a>
       <span aria-hidden="true">/</span>
       {% if collection %}
         <a href="{{ collection.url }}">{{ collection.title }}</a>
@@ -26,7 +26,57 @@
     <div class="kith-product-container">
       {% comment %} Product Gallery (Left/Center) {% endcomment %}
       <div class="kith-product-gallery">
-        {% render 'product-media-gallery', variant_images: variant_images %}
+        <div class="kith-gallery-wrapper">
+          <div class="kith-gallery-thumbnails">
+            {%- for media in product.media -%}
+              <a href="#kith-media-{{ media.id }}" class="kith-gallery-thumbnail">
+                <img src="{{ media | image_url: width: 100 }}" alt="{{ media.alt | escape }}" loading="lazy">
+              </a>
+            {%- endfor -%}
+          </div>
+          <div class="kith-gallery-main" id="kithGalleryMain-{{ section.id }}">
+            {%- for media in product.media -%}
+              <div id="kith-media-{{ media.id }}" class="kith-gallery-image">
+                <img src="{{ media | image_url: width: 1200 }}" alt="{{ media.alt | escape }}" loading="lazy">
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {% comment %} Carousel dot indicators (mobile only) {% endcomment %}
+        {%- if product.media.size > 1 -%}
+          <div class="kith-carousel-dots" id="kithDots-{{ section.id }}">
+            {%- for media in product.media -%}
+              <button
+                class="kith-carousel-dot{% if forloop.first %} active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                aria-label="Image {{ forloop.index }}"
+              ></button>
+            {%- endfor -%}
+          </div>
+
+          <script>
+            (function() {
+              const gallery = document.getElementById('kithGalleryMain-{{ section.id }}');
+              const dots    = document.querySelectorAll('#kithDots-{{ section.id }} .kith-carousel-dot');
+              if (!gallery || !dots.length) return;
+
+              gallery.addEventListener('scroll', function() {
+                const idx = Math.round(gallery.scrollLeft / gallery.offsetWidth);
+                dots.forEach(function(d, i) {
+                  d.classList.toggle('active', i === idx);
+                });
+              }, { passive: true });
+
+              dots.forEach(function(dot) {
+                dot.addEventListener('click', function() {
+                  const idx = parseInt(dot.dataset.index, 10);
+                  gallery.scrollTo({ left: idx * gallery.offsetWidth, behavior: 'smooth' });
+                });
+              });
+            })();
+          </script>
+        {%- endif -%}
       </div>
 
       {% comment %} Product Info (Right) {% endcomment %}
@@ -271,6 +321,54 @@
           </div>
         </div>
 
+        {% comment %} Complete The Look - uses real collection products {% endcomment %}
+        {% if collection %}
+          {%- assign ctl_products = collection.products | where: 'available', true -%}
+          {%- assign ctl_count = 0 -%}
+          <div class="kith-complete-the-look">
+            <h3 class="ctl-heading">Complete The Look</h3>
+            {%- for ctl_product in ctl_products limit: 5 -%}
+              {%- unless ctl_product.id == product.id -%}
+                {%- if ctl_count < 3 -%}
+                <div class="kith-ctl-item">
+                  <a href="{{ ctl_product.url }}" class="ctl-image">
+                    {%- if ctl_product.featured_image -%}
+                      <img src="{{ ctl_product.featured_image | image_url: width: 200 }}" alt="{{ ctl_product.title | escape }}" loading="lazy">
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </a>
+                  <div class="kith-ctl-info">
+                    <h4>{{ ctl_product.title | escape }}</h4>
+                    {%- if ctl_product.variants.first.option1 != 'Default Title' -%}
+                      <p class="ctl-color">{{ ctl_product.variants.first.option1 }}</p>
+                    {%- endif -%}
+                    <p class="ctl-price">{{ ctl_product.price | money }}</p>
+                    <div class="ctl-actions">
+                      {%- if ctl_product.has_only_default_variant == false -%}
+                        <div class="ctl-select-wrapper">
+                          <select class="ctl-size" data-product-url="{{ ctl_product.url }}">
+                            {%- for ctl_variant in ctl_product.variants -%}
+                              {%- if ctl_variant.available -%}
+                                <option value="{{ ctl_variant.id }}">{{ ctl_variant.title }}</option>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </select>
+                        </div>
+                      {%- else -%}
+                        <input type="hidden" class="ctl-variant-id" value="{{ ctl_product.variants.first.id }}">
+                      {%- endif -%}
+                      <button class="ctl-add" data-variant-id="{{ ctl_product.variants.first.id }}">ADD TO CART</button>
+                    </div>
+                  </div>
+                </div>
+                {%- assign ctl_count = ctl_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+        {% endif %}
+
         {% comment %} Share Section {% endcomment %}
         <div class="product__share-section">
           <span class="product__share-label">Share:</span>
@@ -284,67 +382,24 @@
       </div>
     </div>
 
-    {% comment %} Related Products Section {% endcomment %}
-    {% if section.settings.show_related_products %}
-      <div class="product__related-section">
-        <h2 class="product__related-title">You May Also Like</h2>
-
-        <div class="product__related-grid">
-          {% for product in collection.products limit: 4 %}
-            {% if product.handle != page_product.handle %}
-              <div class="product-card">
-                {% if product.featured_image %}
-                  <div class="product-card__image">
-                    <img
-                      src="{{ product.featured_image | image_url: width: 300 }}"
-                      alt="{{ product.title }}"
-                      loading="lazy"
-                    >
-                  </div>
-                {% endif %}
-
-                <div class="product-card__info">
-                  <h3>{{ product.title | escape }}</h3>
-                  <p class="product-card__price">{{ product.price | money }}</p>
-                  <a href="{{ product.url }}" class="product-card__link">View Product</a>
-                </div>
-              </div>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-    {% endif %}
   </div>
 
   {%- style -%}
-    .kith-product-container {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
+    .section-{{ section.id }}-padding {
+      padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+      padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
     }
-
     @media screen and (min-width: 750px) {
-      .kith-product-container {
-        grid-template-columns: 1fr 1fr;
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
       }
     }
 
-    @media screen and (min-width: 990px) {
-      .kith-product-container {
-        grid-template-columns: 100px 1fr 1fr;
-        gap: 3rem 2rem;
-      }
-
-      .kith-product-gallery {
-        grid-column: 1 / 4;
-        display: grid;
-        grid-template-columns: 100px 1fr 1fr;
-        gap: 2rem;
-      }
-
-      .kith-product-info {
-        grid-column: 3;
-      }
+    .kith-product-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
   {%- endstyle -%}
 </kith-product-page>

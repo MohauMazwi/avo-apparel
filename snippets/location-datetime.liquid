@@ -3,71 +3,64 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
-    background: transparent;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.8);
     letter-spacing: 0.5px;
-    white-space: nowrap; /* Prevent text wrapping */
+    white-space: nowrap;
     width: 100%;
+    text-align: center;
+    margin-top: 0.25rem;
+    pointer-events: none;
+  }
+
+  /* Non-homepage: dark text on white glass header */
+  .header--not-homepage .location-datetime {
+    color: rgba(0, 0, 0, 0.5);
   }
 
   .location-datetime .js-full-datetime {
-    display: inline-block;
+    display: block;
+    width: 100%;
     text-align: center;
   }
 
   @media screen and (max-width: 749px) {
     .location-datetime {
-      font-size: 0.8rem; /* Slightly smaller text on mobile */
-      padding: 0 1rem; /* Add horizontal padding for better spacing */
+      font-size: 0.55rem;
     }
   }
 {% endstyle %}
 
 <div class="location-datetime">
-  <span class="js-full-datetime">-</span>
+  <span class="js-full-datetime"></span>
 </div>
 
-{% javascript %}
-  document.addEventListener('DOMContentLoaded', function () {
-    const datetimeEl = document.querySelector('.js-full-datetime');
-    let currentLocation = '';
+<script>
+  (function () {
+    function initDatetime() {
+      const el = document.querySelector('.js-full-datetime');
+      if (!el) return;
 
-    // Format the date and time
-    function updateDateTime() {
-      const now = new Date();
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const months = [
-        'January',
-        'February',
-        'March',
-        'April',
-        'May',
-        'June',
-        'July',
-        'August',
-        'September',
-        'October',
-        'November',
-        'December',
-      ];
+      const days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const loc    = 'Pretoria, GP';
 
-      const day = days[now.getDay()];
-      const date = now.getDate();
-      const month = months[now.getMonth()];
-      const year = now.getFullYear();
-      const hours = now.getHours().toString().padStart(2, '0');
-      const minutes = now.getMinutes().toString().padStart(2, '0');
+      function tick() {
+        const now     = new Date();
+        const hh      = String(now.getHours()).padStart(2, '0');
+        const mm      = String(now.getMinutes()).padStart(2, '0');
+        el.textContent = loc + ' | ' + days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + ' | ' + hh + ':' + mm + ' SAST';
+      }
 
-      const formattedDateTime = `${currentLocation} | ${day}, ${month} ${date}, ${year} | ${hours}:${minutes} SAST`;
-      datetimeEl.textContent = formattedDateTime;
+      tick();
+      setInterval(tick, 1000);
     }
 
-    // Set static location
-    currentLocation = 'Johannesburg, GP';
-
-    // Initial update and start interval
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-  });
-{% endjavascript %}
+    // Run immediately if DOM is ready, otherwise wait
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDatetime);
+    } else {
+      initDatetime();
+    }
+  })();
+</script>

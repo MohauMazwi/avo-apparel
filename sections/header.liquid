@@ -25,14 +25,14 @@
     width: 100%;
     z-index: 100;
     background: transparent;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
   }
 
-  /* Homepage: keep completely transparent, override all background styles */
+  /* Homepage hero: fully transparent */
   .header-wrapper.header--homepage {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
-    background-attachment: unset !important;
     --gradient-background: transparent !important;
     --color-background: transparent !important;
   }
@@ -41,9 +41,22 @@
     background: transparent !important;
   }
 
-  /* Non-homepage pages: allow color scheme background */
+  /* Non-homepage pages: glassmorphism always */
   .header-wrapper.header--not-homepage {
-    background-color: rgb(var(--color-background));
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Homepage while scrolled: add glass transition */
+  .header-wrapper.header--homepage.shopify-section-header-sticky {
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.18);
   }
 
   .header {
@@ -249,9 +262,18 @@
     max-width: 140px;
   }
 
+  /* On non-homepage pages (white background): swap logo to Never_Over.png */
+  .header--not-homepage .header__heading-logo {
+    content: url('https://cdn.shopify.com/s/files/1/0937/9974/3620/files/Never_Over.png?v=1774909779');
+    max-width: 140px;
+  }
+
   @media screen and (max-width: 749px) {
     .header__heading-logo {
-      max-width: 100px;
+      max-width: 90px;
+    }
+    .header--not-homepage .header__heading-logo {
+      max-width: 90px;
     }
   }
 
@@ -348,9 +370,7 @@
         {%- endif -%}
       </a>
       {% render 'location-datetime' %}
-      {%- if request.page_type == 'index' -%}
-        </h1>
-      {%- endif -%}
+      </{% if request.page_type == 'index' %}h1{% else %}div{% endif %}>
     {%- endif -%}
 
     {%- liquid

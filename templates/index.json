@@ -13,7 +13,7 @@
       "type": "hero-kith-style",
       "settings": {
         "hero_image": "shopify://shop_images/IMG_8790.jpg",
-        "hero_image_mobile": "shopify://shop_images/IMG_8739.jpg",
+        "hero_image_mobile": "shopify://shop_images/IMG_8790.jpg",
         "title": "AVO APPAREL™ | NeverOver",
         "subtitle": "AVO is a prestigious locally born apparel brand. It is admired for its versatility. it all started as an expression and soon expanded into an idea.",
         "button_label": "SHOP NOW",
@@ -226,7 +226,7 @@
       "name": "Hero - KITH Style",
       "settings": {
         "hero_image": "shopify://shop_images/IMG_8739.jpg",
-        "hero_image_mobile": "shopify://shop_images/IMG_8790.jpg",
+        "hero_image_mobile": "shopify://shop_images/IMG_8760.jpg",
         "title": "AVO APPAREL™ | NeverOver",
         "subtitle": "Check out the full lookbook",
         "button_label": "LOOKBOOK",

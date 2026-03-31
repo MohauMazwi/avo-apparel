@@ -10,11 +10,7 @@
 
 <details-modal class="header__search">
   <details>
-    <summary
-      class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle"
-      aria-haspopup="dialog"
-      aria-label="{{ 'general.search.search' | t }}"
-    >
+    <summary class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle" aria-haspopup="dialog" aria-label="{{ 'general.search.search' | t }}">
       <span>
         <span class="svg-wrapper">
           {{- 'icon-search.svg' | inline_asset_content -}}
@@ -24,80 +20,62 @@
         </span>
       </span>
     </summary>
-    <div
-      class="search-modal glass modal__content"
-      role="dialog"
-      aria-modal="true"
-      aria-label="{{ 'general.search.search' | t }}"
-    >
+    <div class="search-modal modal__content search-superpower" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}">
       <div class="modal-overlay"></div>
-      <div
-        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
-        tabindex="-1"
-      >
+      <div class="search-superpower-container" tabindex="-1">
         {%- if settings.predictive_search_enabled -%}
           <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
         {%- else -%}
           <search-form class="search-modal__form">
         {%- endif -%}
-        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
-          <div class="field">
-            <input
-              class="search__input field__input"
-              id="{{ input_id }}"
-              type="search"
-              name="q"
-              value="{{ search.terms | escape }}"
-              placeholder="{{ 'general.search.search' | t }}"
-              {%- if settings.predictive_search_enabled -%}
-                role="combobox"
-                aria-expanded="false"
-                aria-owns="predictive-search-results"
-                aria-controls="predictive-search-results"
-                aria-haspopup="listbox"
-                aria-autocomplete="list"
-                autocorrect="off"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-              {%- endif -%}
-            >
-            <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
-            <input type="hidden" name="options[prefix]" value="last">
-            <button
-              type="reset"
-              class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-              aria-label="{{ 'general.search.reset' | t }}"
-            >
-              <span class="svg-wrapper">
-                {{- 'icon-reset.svg' | inline_asset_content -}}
-              </span>
-            </button>
-            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <span class="svg-wrapper">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+            <div class="field superpower-field">
+              <span class="superpower-search-icon">
                 {{- 'icon-search.svg' | inline_asset_content -}}
               </span>
-            </button>
-          </div>
-
-          {%- if settings.predictive_search_enabled -%}
-            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
-              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+              <input
+                class="search__input field__input superpower-input"
+                id="{{ input_id }}"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="Search products, brands, or categories..."
+                {%- if settings.predictive_search_enabled -%}
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-owns="predictive-search-results"
+                  aria-controls="predictive-search-results"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  autocorrect="off"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                {%- endif -%}
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              
+              <button type="reset" class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+                <span class="svg-wrapper">
+                  {{- 'icon-reset.svg' | inline_asset_content -}}
+                </span>
+              </button>
             </div>
 
-            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-          {%- endif -%}
-        </form>
+            {%- if settings.predictive_search_enabled -%}
+              <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+                {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+              </div>
+              <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+            {%- endif -%}
+          </form>
         {%- if settings.predictive_search_enabled -%}
           </predictive-search>
         {%- else -%}
           </search-form>
         {%- endif -%}
-        <button
-          type="button"
-          class="search-modal__close-button modal__close-button link link--text focus-inset"
-          aria-label="{{ 'accessibility.close' | t }}"
-        >
+        
+        <button type="button" class="search-modal__close-button modal__close-button link link--text focus-inset" aria-label="{{ 'accessibility.close' | t }}">
           <span class="svg-wrapper">
             {{- 'icon-close.svg' | inline_asset_content -}}
           </span>
@@ -108,21 +86,198 @@
 </details-modal>
 
 <style>
-  .search__input.field__input {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border: 0.5px solid rgba(255, 255, 255, 0) !important;
-    color: inherit;
-  }
+/* SUPERPOWER UI/UX SEARCH MODAL */
+details[open] .search-superpower {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
 
-  .search__input.field__input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-  }
+.search-superpower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 999999 !important;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  display: none !important; /* Only flex when open */
+  opacity: 0;
+  visibility: hidden;
+  align-items: flex-start;
+  justify-content: center;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: 15vh;
+}
 
-  .predictive-search {
-    background: rgba(255, 255, 255, 0.2) !important;
-  }
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  cursor: pointer;
+}
 
-  .predictive-search__result {
-    background: rgba(255, 255, 255, 0.8) !important;
+.search-superpower-container {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
+  overflow: visible; 
+  transform: translateY(-20px) scale(0.98);
+  animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalPop {
+  to {
+    transform: translateY(0) scale(1);
   }
+}
+
+.superpower-field {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1.5rem;
+}
+
+.superpower-search-icon {
+  width: 24px;
+  height: 24px;
+  color: #000;
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.superpower-search-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.superpower-input {
+  flex: 1;
+  height: 70px;
+  border: none !important;
+  background: transparent !important;
+  font-size: 1.5rem !important;
+  color: #0A0A0E !important;
+  padding: 0 1.5rem !important;
+  font-family: var(--font-body-family, 'Inter', sans-serif);
+  font-weight: 500;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.superpower-input::placeholder {
+  color: #c0c0c0 !important;
+  font-weight: 400;
+}
+
+.superpower-field .field__label {
+  display: none !important;
+}
+
+.reset__button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  right: 1.5rem;
+  position: absolute;
+}
+
+.reset__button:hover {
+  background: #e0e0e0;
+}
+
+.reset__button.hidden {
+  display: none !important;
+}
+
+.search-modal__close-button {
+  position: absolute;
+  top: -60px;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(40, 40, 40, 0.4) !important;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff !important;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.search-modal__close-button svg {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+.search-modal__close-button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: scale(1.05);
+}
+
+/* Predictive results */
+.predictive-search {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: none;
+  z-index: 1000;
+}
+
+predictive-search[open] .predictive-search,
+predictive-search[loading] .predictive-search {
+  display: block;
+}
+
+/* Overriding Dawn's modal positioning if necessary */
+.header__search details[open] > summary::before {
+  display: none !important;
+}
+
+.header__search details[open] .search-modal {
+  position: fixed !important;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 749px) {
+  .search-superpower-container {
+    width: 95%;
+  }
+  .superpower-input {
+    font-size: 1.25rem !important;
+    height: 60px;
+  }
+  .search-modal__close-button {
+    top: -50px;
+    width: 40px;
+    height: 40px;
+  }
+}
 </style>

@@ -110,6 +110,15 @@
     object-fit: cover;
     z-index: 1;
     display: none;
+    /* Slow left-to-right pan */
+    animation: heroPan 18s ease-in-out infinite alternate;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  @keyframes heroPan {
+    0%   { transform: scale(1.06) translateX(-2%); }
+    100% { transform: scale(1.06) translateX(2%); }
   }
 
   .kith-hero-bg-desktop {
@@ -130,6 +139,7 @@
       z-index: 2;
     }
   }
+
 
   .placeholder-bg {
     position: absolute;
